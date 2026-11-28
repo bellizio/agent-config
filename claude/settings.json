@@ -8,5 +8,8 @@
     "slack@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true
   },
-  "theme": "auto"
+  "theme": "auto",
+  "env": {
+    "CLAUDE_CODE_PLUGIN_DIRS": "~/Code/agent-config/claude/mods/context-meter"
+  }
 }

@@ -8,6 +8,7 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard, so any a
     skills/<skill-name>/SKILL.md   # my personal skills, one folder each
     AGENTS.md                      # short always-on instructions for every agent
     claude/settings.json           # Claude Code user settings (incl. enabled plugins)
+    claude/mods/<mod-name>/        # my Claude Code mods (hooks plugins), loaded from here
     install.sh                     # symlinks everything into place
 
 ## Setup on a machine
@@ -24,6 +25,8 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard, so any a
 | Gemini CLI | `~/.gemini/skills/` | `~/.gemini/GEMINI.md` |
 
 Claude Code also gets `~/.claude/settings.json` linked to `claude/settings.json`.
+
+Mods in `claude/mods/` load straight from this repo: `settings.json` lists each one in `env.CLAUDE_CODE_PLUGIN_DIRS`, so this repo has to be cloned at `~/Code/agent-config`. Despite the plural name (Claude Code picks it, not us), each entry is one mod's own folder, not a parent folder of mods: it's the env-var form of repeating `--plugin-dir`, joined with colons (`~/Code/agent-config/claude/mods/a:~/Code/agent-config/claude/mods/b`). Edits to a mod reload live. When you add a mod, append its path there.
 
 ## Day to day
 

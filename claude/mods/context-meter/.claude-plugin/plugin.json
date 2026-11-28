@@ -1,0 +1,1 @@
+{ "name": "context-meter", "version": "0.1.0", "description": "Shows how full the context window is above the prompt, and nudges you to /clear", "types": "./types/index.d.ts" }
