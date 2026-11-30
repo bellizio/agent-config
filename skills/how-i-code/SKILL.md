@@ -22,7 +22,7 @@ Use whatever tools the project already uses, which you can tell from its configs
 
 ## Code style
 
-- Keep comments short and concise. Let the code document itself where it can, through clear names and structure, and save comments for the *why* that the code can't express.
+- Use comments sparingly. Don't add one where the code already documents itself through clear names and structure, and never restate what a line does. Save comments for the *why* the code can't express, and keep those short.
 
 ## File structure
 
@@ -47,7 +47,7 @@ Use whatever tools the project already uses, which you can tell from its configs
 
 I stage, commit and push changes myself. I review each changed file individually and stage it once I've reviewed it.
 
-- Never make code changes directly on `main`. If the current branch is `main`, create and switch to a new, descriptively named branch (`git checkout -b <name>`) before editing anything. If I'm already on another branch, keep working there.
+- Never make code changes directly on `main` unless I say so. If the current branch is `main` and I haven't said to work there, create and switch to a new, descriptively named branch (`git checkout -b <name>`) before editing anything. If I'm already on another branch, keep working there.
 - Never stage, commit or push anything unless I explicitly ask in the current conversation.
 - Don't run commands that change what's staged or committed (`git add`, `git commit`, `git push`, `git stash`, `git reset`, `git checkout -- <file>`, etc.) unless I ask. Read-only commands like `git status`, `git diff` and `git log` are fine.
 - Since I review file by file, keep each file's changes focused on the task and don't touch unrelated files. When you finish, list the files you changed so I can work through them.
@@ -76,11 +76,21 @@ How to fill it in:
 - **Description:** a short paragraph on what the PR does and why.
 - **Changes:** a concise bullet list of the notable changes.
 - **Type of change:** check every box that applies (`- [x]`) and leave the rest unchecked.
-- **Screenshots, Recordings:** leave it empty for me to fill in. Don't invent or describe images.
+- **Screenshots, Recordings:** leave it empty unless I give you files to attach (see below). Don't invent or describe images.
 
 What I mean depends on the word I use:
 
 - **"Generate" a PR description:** I'll paste it into the PR myself. Give it to me in a single Markdown code block so I can copy it, and don't touch GitHub.
 - **"Update" the PR description:** change the body of the open PR on GitHub directly, for example by piping the body to `gh pr edit --body-file -` for the current branch's PR, so no temporary file is left in the repo. Confirm which PR you changed. This is the only GitHub change it allows; it doesn't mean you can push or commit.
+- **"Open" a PR:** first generate the description as above and wait for me to approve or edit it. Then open the PR with exactly the approved body, piped to `gh pr create --title <title> --body-file -`. This doesn't mean you can commit or push; if the branch isn't pushed, tell me instead.
 
 Only open a PR yourself when I ask you to.
+
+### Attaching screenshots and recordings
+
+For user-facing work I may give you paths to screenshots or recordings to attach. Upload them with `gh`'s `--attach` flag (on `gh pr create`, `gh pr edit` and `gh pr comment`) instead of me dragging them into the GitHub UI.
+
+- Put a reference for each file under **Screenshots, Recordings**, such as `![Login error state](./login.png)`, and pass the same path to `--attach`. `gh` uploads the file and rewrites the reference to the hosted URL. Unreferenced attachments get appended to the end of the body, so always reference them.
+- Put each video reference on its own line so it renders as a player. Videos can't have alt text.
+- For an existing PR, `gh pr edit <number> --body-file - --attach <path>` with the updated body piped in. Attaching to an existing PR counts as updating its description, so the same rules apply.
+- Use only the files I point you to, and don't commit them to the repo.
