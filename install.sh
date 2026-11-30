@@ -10,7 +10,6 @@ BACKUP="$HOME/.agent-config-backups/$(date +%Y%m%d-%H%M%S)"
 # Check paths against each agent's docs when adopting it.
 AGENTS=(
   "claude|$HOME/.claude|$HOME/.claude/skills|$HOME/.claude/CLAUDE.md"
-  "codex|$HOME/.codex|$HOME/.agents/skills|$HOME/.codex/AGENTS.md"
   "antigravity|$HOME/.gemini/config|$HOME/.gemini/config/skills|$HOME/.gemini/GEMINI.md"
 )
 
