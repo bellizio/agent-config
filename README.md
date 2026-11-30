@@ -22,7 +22,7 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard, so any a
 |---|---|---|
 | Claude Code | `~/.claude/skills/` | `~/.claude/CLAUDE.md` |
 | Codex | `~/.agents/skills/` | `~/.codex/AGENTS.md` |
-| Gemini CLI | `~/.gemini/skills/` | `~/.gemini/GEMINI.md` |
+| Antigravity CLI (`agy`) | `~/.gemini/config/skills/` | `~/.gemini/GEMINI.md` |
 
 Claude Code also gets `~/.claude/settings.json` linked to `claude/settings.json`.
 

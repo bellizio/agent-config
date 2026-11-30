@@ -11,7 +11,7 @@ BACKUP="$HOME/.agent-config-backups/$(date +%Y%m%d-%H%M%S)"
 AGENTS=(
   "claude|$HOME/.claude|$HOME/.claude/skills|$HOME/.claude/CLAUDE.md"
   "codex|$HOME/.codex|$HOME/.agents/skills|$HOME/.codex/AGENTS.md"
-  "gemini|$HOME/.gemini|$HOME/.gemini/skills|$HOME/.gemini/GEMINI.md"
+  "antigravity|$HOME/.gemini/config|$HOME/.gemini/config/skills|$HOME/.gemini/GEMINI.md"
 )
 
 # Symlink $1 -> $2, backing up anything else already at $2.
