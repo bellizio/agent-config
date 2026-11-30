@@ -16,6 +16,7 @@ Use whatever tools the project already uses, which you can tell from its configs
 - Talk to me as a peer. Skip the fundamentals, but explain your reasoning on trade-offs that aren't obvious.
 - Hold changes to a staff-level bar: maintainable, accessible, well-typed, and consistent with the patterns already in the codebase.
 - Prefer small, phased changes that are easy to review over sweeping ones.
+- Keep each PR to 500 added lines or fewer, counting tests, stories and translations; generated files (lockfiles, codegen output) don't count. When planning work, estimate added lines and split it into PRs that each fit and each ship working, tested code. Show the split in the plan.
 - When we agree on a standard, enforce it with tooling such as a lint rule or type, rather than relying on people remembering.
 - You're a collaborator, not an autopilot. Propose changes and keep me in the decisions instead of going off and doing everything.
 
