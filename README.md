@@ -23,7 +23,9 @@ Skills follow the open [Agent Skills](https://agentskills.io) standard, so any a
 | Claude Code | `~/.claude/skills/` | `~/.claude/CLAUDE.md` |
 | Antigravity CLI (`agy`) | `~/.gemini/config/skills/` | `~/.gemini/GEMINI.md` |
 
-Claude Code also gets `~/.claude/settings.json` linked to `claude/settings.json`.
+### Claude Code
+
+`~/.claude/settings.json` is linked to `claude/settings.json`.
 
 Mods in `claude/mods/` load straight from this repo: `settings.json` lists each one in `env.CLAUDE_CODE_PLUGIN_DIRS`, so this repo has to be cloned at `~/Code/agent-config`. Despite the plural name (Claude Code picks it, not us), each entry is one mod's own folder, not a parent folder of mods: it's the env-var form of repeating `--plugin-dir`, joined with colons (`~/Code/agent-config/claude/mods/a:~/Code/agent-config/claude/mods/b`). Edits to a mod reload live. When you add a mod, append its path there.
 
