@@ -4,8 +4,6 @@
   },
   "model": "opus",
   "enabledPlugins": {
-    "atlassian@claude-plugins-official": true,
-    "slack@claude-plugins-official": true,
     "mattpocock-skills@claude-plugins-official": true
   },
   "theme": "auto",
