@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { Register, SessionContextUsage } from 'claude-code'
+import type { EngineInterface, Register, SessionContextUsage } from 'claude-code'
 
 import type { Fill } from '../types'
 
@@ -10,14 +10,15 @@ const WARN = 60
 const CLEAR = 80
 const BAR_WIDTH = 20
 
-const toFill = (c: SessionContextUsage): Fill | null =>
-  c.tokens === undefined
-    ? null
-    : {
-        tokens: c.tokens,
-        window: c.window,
-        percent: c.percent ?? Math.round((c.tokens / c.window) * 100),
-      }
+// context.window is the model's full limit; the auto-compact window is only in the breakdown.
+const measure = async ($: EngineInterface, c: SessionContextUsage): Promise<Fill | null> => {
+  if (c.tokens === undefined) {
+    return null
+  }
+  const { context } = await $.session.usage({ breakdown: 'summary' })
+  const window = context.breakdown?.rawMaxTokens ?? c.window
+  return { tokens: c.tokens, window, percent: Math.round((c.tokens / window) * 100) }
+}
 
 const kTokens = (n: number) =>
   n >= 1_000_000 ? `${(n / 1_000_000).toFixed(1)}M` : `${Math.round(n / 1000)}k`
@@ -25,13 +26,14 @@ const kTokens = (n: number) =>
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const { context } = await $.session.usage()
-    await update($, fill, () => toFill(context))
+    const f = await measure($, context)
+    await update($, fill, () => f)
     return next(e)
   })
 
   on('session.measure', async ($, e, next) => {
     if (e.changed.includes('context')) {
-      const f = toFill(e.context)
+      const f = await measure($, e.context)
       await update($, fill, () => f)
 
       if (f) {
